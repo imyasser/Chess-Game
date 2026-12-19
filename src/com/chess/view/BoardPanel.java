@@ -9,6 +9,7 @@ import java.awt.*;
 import java.io.File;
 import java.io.IOError;
 import java.io.IOException;
+import java.util.HashMap;
 import java.util.Map;
 
 public class BoardPanel extends JPanel {
@@ -28,6 +29,10 @@ public class BoardPanel extends JPanel {
         }catch (IOException e){
             System.err.println("Error" + e.getMessage());
         }
+        this.board = board;
+        this.piecesImages = new HashMap<>();
+
+        load_pieces_img();
     }
 
     private void load_pieces_img(){
