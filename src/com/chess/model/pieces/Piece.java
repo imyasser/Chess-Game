@@ -1,5 +1,7 @@
 package com.chess.model.pieces;
 
+import com.chess.model.Board;
+
 public class Piece {
     public String name;
     public String color;
@@ -13,7 +15,7 @@ public class Piece {
         this.col = col;
     }
 
-    public boolean canMove(int newRow,int newCol){
+    public boolean canMove(Board board, int newRow, int newCol){
         if(newRow < 0 || newRow > 7 || newCol<0 || newCol > 7){
             return false;
         }

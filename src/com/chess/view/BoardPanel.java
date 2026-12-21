@@ -6,6 +6,9 @@ import com.chess.model.pieces.Piece;
 import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseListener;
 import java.io.File;
 import java.io.IOError;
 import java.io.IOException;
@@ -19,6 +22,8 @@ public class BoardPanel extends JPanel {
     private Map<String, Image> piecesImages;
     private Image backgroundImage;
 
+    private int row_slected = -1;
+    private int col_slected = -1;
 
     private Image backgroudImage;
     public BoardPanel(Board board,String file){
@@ -33,6 +38,34 @@ public class BoardPanel extends JPanel {
         this.piecesImages = new HashMap<>();
 
         load_pieces_img();
+
+        addMouseListener(new MouseAdapter() {
+
+            @Override
+            public void mousePressed(MouseEvent e) {
+                int col = e.getX() / pixelSize;
+                int row = e.getY() / pixelSize;
+
+                if(row < 0 || row > 7 || col < 0 || col >7){
+                    return;
+                }
+
+                if(row_slected == -1){
+                    if(board.grid[row][col] !=null){
+                        row_slected = row;
+                        col_slected = col;
+                        repaint();
+                    }
+                }else{
+                    board.movePiece(row_slected,col_slected,row,col);
+
+                    row_slected = -1;
+                    col_slected = -1;
+                    repaint();
+                }
+            }
+
+        });
     }
 
     private void load_pieces_img(){
@@ -55,6 +88,11 @@ public class BoardPanel extends JPanel {
         super.paintComponent(g);
         if(backgroudImage!=null){
             g.drawImage(backgroudImage,0,0,BOARD_SIZE,BOARD_SIZE,this);
+        }
+
+        if(row_slected !=-1 && col_slected !=-1){
+            g.setColor(new Color(255,255,0,120));
+            g.fillRect(col_slected*pixelSize,row_slected*pixelSize,pixelSize,pixelSize);
         }
 
         for(int row=0;row<8;row++)
