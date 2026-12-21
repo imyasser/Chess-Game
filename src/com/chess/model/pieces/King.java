@@ -8,10 +8,12 @@ public class King extends Piece {
     }
 
     @Override
-    public boolean canMove(int newRow,int newCol){
-        if(!super.canMove(newRow,newCol)){
+    public boolean canMove(Board board, int newRow, int newCol) {
+        if (!super.canMove(board, newRow, newCol)) {
             return false;
+        } else if ((Math.abs(newRow - row) == 1 || Math.abs(newCol - col) == 1)){
+            return true;
         }
-        return true;
+        return false;
     }
 }
